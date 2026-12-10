@@ -8,6 +8,7 @@
 - Bring CLI, runtime registry, profile handbooks, Wiki tables, QA, demo inventory and tests into agreement; preserve historical document URLs with retirement notices.
 - Preserve root `LICENSE` absence, release verification, security gates and external release blockers. No live CI or deployment pass is asserted.
 - See `docs/architecture/CORE-SIMPLIFICATION-AUDIT-1.48.md` for the architecture decision and scope.
+- **Documentation (added after the 1.48.0-alpha cut):** bilingual English/Vietnamese wiki (62 translated pages) via mkdocs-static-i18n, English URLs unchanged and Vietnamese served under `/vi/`; glossary examples generalized for the shared PSE core; architecture overview and presentation-system pages completed from stub to reviewed guides in both languages; mkdocs build errors surfaced as GitHub annotations in CI.
 
 ## Historical development (unpublished)
 
