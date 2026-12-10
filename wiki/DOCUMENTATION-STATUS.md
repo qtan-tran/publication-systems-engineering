@@ -5,7 +5,7 @@ This registry tracks documentation maturity. It is intentionally excluded from t
 | Area | Status | Introduced / target | Last reviewed |
 | --- | --- | --- | --- |
 | Wiki information architecture | reviewed; primary IA and stable URL baseline frozen | 1.33 / frozen 1.40; URL baseline 1.46 | 1.46 |
-| Documentation platform | reviewed; release-engineered baseline | 1.41 / release engineering 1.46 | 1.46 |
+| Documentation platform | reviewed; release-engineered baseline with bilingual site validation | 1.41 / bilingual validation 1.48 | 1.48 |
 | Beginner handbook / getting started | reviewed; handbook baseline | 1.33 / handbook 1.42 | 1.45 |
 | Architecture overview | reviewed; lifecycle, layer map and design principles | 1.33 / reviewed 1.48 | 1.48 |
 | Profile handbook | reviewed; handbook baseline | 1.43 | 1.45 |
