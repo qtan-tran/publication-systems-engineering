@@ -7,7 +7,7 @@ This registry tracks documentation maturity. It is intentionally excluded from t
 | Wiki information architecture | reviewed; primary IA and stable URL baseline frozen | 1.33 / frozen 1.40; URL baseline 1.46 | 1.46 |
 | Documentation platform | reviewed; release-engineered baseline | 1.41 / release engineering 1.46 | 1.46 |
 | Beginner handbook / getting started | reviewed; handbook baseline | 1.33 / handbook 1.42 | 1.45 |
-| Architecture overview | draft | 1.33 | 1.33 |
+| Architecture overview | reviewed; lifecycle, layer map and design principles | 1.33 / reviewed 1.48 | 1.48 |
 | Profile handbook | reviewed; handbook baseline | 1.43 | 1.45 |
 | Feature handbook | reviewed; reusable-capability handbook baseline | 1.44 | 1.45 |
 | Workflow handbook | reviewed; production-lifecycle handbook baseline | 1.45 | 1.45 |
@@ -21,5 +21,4 @@ This registry tracks documentation maturity. It is intentionally excluded from t
 | Parallel-text consolidation | implemented; covered by Feature Handbook | 1.37 | 1.44 |
 | Multi-stream apparatus | implemented; covered by Feature Handbook | 1.38 | 1.44 |
 | Locator orchestration | implemented; covered by Feature Handbook | 1.39 | 1.44 |
-| Integrated presentation system | implemented; Wiki stub | 1.40 | 1.40 |
-
+| Integrated presentation system | implemented; wiki guide aligned with the developer contract | 1.40 / guide 1.48 | 1.48 |
