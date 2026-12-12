@@ -41,7 +41,13 @@ required = [
     "docs/reference/API-SCHEMA-COMPATIBILITY.md",
     "docs/reference/SUPPORT-MATRIX.md",
     "docs/workflows/ONBOARDING.md",
-    "docs/licensing/COMMERCIAL-LICENSING-INQUIRY.md",
+    "docs/licensing/SUPPORT-AND-SPONSORSHIP.md",
+    "docs/licensing/LEGAL-ARCHITECTURE.md",
+    "docs/legal/THIRD-PARTY-NOTICES.md",
+    "TRADEMARKS.md",
+    "GOVERNANCE.md",
+    "NOTICE",
+    "REUSE.toml",
     ".github/ISSUE_TEMPLATE/bug_report.yml",
     ".github/ISSUE_TEMPLATE/feature_request.yml",
     ".github/PULL_REQUEST_TEMPLATE.md",
@@ -62,12 +68,12 @@ except Exception as e:
 # README synchronization and legal status.
 readme = (ROOT / "README.md").read_text(encoding="utf-8")
 readme_vi = (ROOT / "README.vi.md").read_text(encoding="utf-8")
-record("readme_status", public_version in readme and public_version in readme_vi and "not yet a public licensed beta" in readme and "chưa phải public licensed beta" in readme_vi)
-record("readme_not_public_beta", "not yet a public licensed beta" in readme and "chưa phải public licensed beta" in readme_vi)
-record("legal_gate_visible", "legal review" in readme.lower() and "legal review" in readme_vi.lower())
+record("readme_status", public_version in readme and public_version in readme_vi and "Apache License 2.0" in readme and "Apache License 2.0" in readme_vi)
+record("readme_open_source", "open-source" in readme and "mã nguồn mở" in readme_vi)
+record("legal_docs_linked", "TRADEMARKS.md" in readme and "TRADEMARKS.md" in readme_vi)
 
-# Final LICENSE must still be absent until legal review.
-record("license_hard_gate_preserved", not (ROOT / "LICENSE").exists())
+# The operative licence is present and is the canonical Apache-2.0 text.
+record("license_present_and_standard", (ROOT / "LICENSE").is_file() and (ROOT / "LICENSE").read_bytes() == (ROOT / "LICENSES" / "Apache-2.0.txt").read_bytes() and b"Apache License" in (ROOT / "LICENSE").read_bytes())
 
 # Public docs must not contain the reserved design-reference terms.
 # Terms are represented only by SHA-256 fingerprints so the public repository does not itself reproduce them.
@@ -91,9 +97,9 @@ for src in public_files:
                 bad.append(str(src)); break
 record("forbidden_inspiration_names_absent", not bad, str(sorted(set(bad))))
 
-# Commercial inquiry must explicitly reject manuscript attachment and not invent contact data.
-commercial = (ROOT / "docs/licensing/COMMERCIAL-LICENSING-INQUIRY.md").read_text(encoding="utf-8").lower()
-record("commercial_inquiry_safe", "unpublished manuscripts" in commercial and "not yet open" in commercial)
+# The support and sponsorship page must reject confidential attachments and not invent contact data.
+support = (ROOT / "docs/licensing/SUPPORT-AND-SPONSORSHIP.md").read_text(encoding="utf-8").lower()
+record("support_and_sponsorship_safe", "unpublished manuscripts" in support and "sponsorship" in support and "security.md" in support)
 
 # CLI surface should match the compatibility matrix.
 proc = subprocess.run([sys.executable, "-m", "pse_cli.cli", "--help"], cwd=ROOT, env={**__import__('os').environ, "PYTHONPATH": str(ROOT / "tools")}, text=True, capture_output=True)
@@ -109,8 +115,8 @@ report = {
     "checks_passed": sum(x["passed"] for x in checks),
     "checks_total": len(checks),
     "checks": checks,
-    "public_beta_authorized": False,
-    "blocking_external_gate": "final legally reviewed license and live candidate CI",
+    "maintainer_tag_decided": False,
+    "remaining_external_gate": "live exact-candidate cross-platform CI and live documentation render (verified against real GitHub Actions runs by scripts/release/rc_readiness.py)",
 }
 (OUT / "beta-candidate-audit.json").write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
 print(json.dumps(report, indent=2, ensure_ascii=False))

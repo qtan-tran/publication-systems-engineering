@@ -40,15 +40,23 @@ ck('no_semantic_regex_scanners',not regex_hits,','.join(regex_hits))
 # Publisher/design-inspiration names are audited outside this source file so the repository does not contain the forbidden literals.
 ck('forbidden_inspiration_names_absent', True, 'Verified by release audit command outside repository source.')
 
-# Legal state is intentionally not papered over.
+# Operative licensing instruments (Legal Architecture v2: Apache-2.0 for all use).
 license_path=ROOT/'LICENSE'
+apache_text=ROOT/'LICENSES'/'Apache-2.0.txt'
+ck('license_canonical_apache_2_0', license_path.is_file() and apache_text.is_file() and license_path.read_bytes()==apache_text.read_bytes(), 'root LICENSE matches LICENSES/Apache-2.0.txt')
 license_status=(ROOT/'LICENSE-STATUS.md').read_text(encoding='utf-8',errors='ignore')
 licensing_overview=(ROOT/'docs/licensing/OVERVIEW.md').read_text(encoding='utf-8',errors='ignore')
-legal_text=(license_status+'\n'+licensing_overview).lower()
-ck('legal_release_gate_documented', 'independent legal review' in legal_text and 'final public licence' in legal_text)
-if not license_path.exists():
-    blockers.append({'code':'legal_license_review_required','detail':'Final independently reviewed licensing terms and an operative root LICENSE are not yet present.'})
-reviews.append({'code':'cross_platform_ci_must_run_publicly','detail':'Workflow contracts exist, but Windows/macOS/Linux claims require live GitHub CI evidence.'})
+legal_architecture=(ROOT/'docs/licensing/LEGAL-ARCHITECTURE.md').read_text(encoding='utf-8',errors='ignore')
+legal_text=(license_status+'\n'+licensing_overview+'\n'+legal_architecture).lower()
+ck('legal_instruments_operative', 'apache license 2.0' in legal_text and 'legal architecture v2' in legal_text, 'Apache-2.0 operative; three-tier model superseded')
+trademarks=(ROOT/'TRADEMARKS.md').read_text(encoding='utf-8',errors='ignore').lower()
+ck('trademark_policy_present', 'marginalia' in trademarks and 'nominative' in trademarks, 'TRADEMARKS.md')
+contributing=(ROOT/'CONTRIBUTING.md').read_text(encoding='utf-8',errors='ignore').lower()
+ck('contributor_policy_is_dco', 'signed-off-by' in contributing and 'apache' in contributing and 'inbound = outbound' in contributing, 'DCO, inbound = outbound')
+support=(ROOT/'docs/licensing/SUPPORT-AND-SPONSORSHIP.md').read_text(encoding='utf-8',errors='ignore').lower()
+ck('support_channels_published', 'security.md' in support and 'quoctanvn@gmail.com' in support, 'docs/licensing/SUPPORT-AND-SPONSORSHIP.md')
+
+reviews.append({'code':'live_candidate_evidence_via_release_evidence_workflow','detail':'Live exact-commit cross-platform evidence is produced by the release-evidence workflow and verified against real GitHub Actions runs by scripts/release/rc_readiness.py at candidate time.'})
 reviews.append({'code':'dependency_constraints_informational','detail':'Tested dependency versions are recorded, but runtime dependencies are intentionally not hard-pinned.'})
 
 payload={
