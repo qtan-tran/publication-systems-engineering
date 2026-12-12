@@ -1,8 +1,8 @@
-> Technical note: PSE 1.48 has six supported profiles. Public licensing and live exact-commit CI remain external gates.
+> Technical note: PSE 1.48 has six supported profiles. The licensing instruments are operative (Apache-2.0); live exact-commit CI remains the open external gate.
 
 # Public Beta Checklist
 
-A candidate may be technically ready while still being legally blocked.
+A candidate may be technically ready while live release evidence is still outstanding.
 
 ## Technical gates
 
@@ -22,17 +22,19 @@ A candidate may be technically ready while still being legally blocked.
 - [ ] public API/schema matrix matches runtime;
 - [ ] repository contains no confidential downstream material.
 
-## Legal/commercial gates
+## Legal/licensing gates
 
-- [x] Legal Architecture v1 captured from maintainer decisions;
-
-- [ ] community/source-available license reviewed and finalized;
-- [ ] final `LICENSE` committed;
-- [ ] citation/attribution obligation reviewed for enforceability and practicality;
-- [ ] commercial-use boundary reviewed;
-- [ ] contributor rights / dual-licensing permission finalized;
-- [ ] commercial licensing contact channel published;
-- [ ] warranty/liability/jurisdiction language reviewed where applicable.
+- [x] Legal Architecture v2 captured from maintainer decisions; supersedes the staged three-tier Legal Architecture v1;
+- [x] community licence finalized: Apache License 2.0 for every user, no reserved commercial tiers;
+- [x] final `LICENSE` committed (canonical Apache-2.0 text);
+- [x] content scope finalized: wiki CC BY 4.0, generated project boilerplate MIT-0, user content owned by users;
+- [x] citation/attribution reviewed: the banner is an operational courtesy default, not a licence obligation;
+- [x] commercial-use boundary resolved: no separate commercial licence exists;
+- [x] contributor rights finalized: DCO with inbound = outbound Apache-2.0, no CLA;
+- [x] project contact channels published (`SECURITY.md`, `docs/licensing/SUPPORT-AND-SPONSORSHIP.md`);
+- [x] warranty/liability/jurisdiction language: Apache-2.0 sections 7–8 apply as written;
+- [x] trademark policy published (`TRADEMARKS.md`).
+- [ ] Advisory follow-up (non-blocking): short legal consult on trademark registration and the EU Cyber Resilience Act, confirmation filed under `docs/legal/evidence/`.
 
 ## Release gate
 

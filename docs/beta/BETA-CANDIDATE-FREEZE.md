@@ -1,8 +1,8 @@
 # Beta Candidate Freeze
 
-Status: **technical beta-candidate staging; not a public licensed beta**.
+Status: **technical beta-candidate staging under an operative Apache-2.0 licence; public beta tag pending live release evidence**.
 
-The current release freezes the public-facing contracts that already exist. It does not authorize publication under a final community license.
+The current release freezes the public-facing contracts that already exist. It does not by itself tag a public licensed beta.
 
 ## Freeze scope
 
@@ -29,7 +29,7 @@ The following remain explicitly pre-beta and may evolve:
 - exact visual design of neutral profiles;
 - visual-regression tolerances across operating systems;
 - enterprise signing/PKI adapters;
-- commercial-license pricing and contract terms;
+- sponsorship and support operations;
 - future semantic families;
 - non-PDF output formats.
 
@@ -37,16 +37,17 @@ The following remain explicitly pre-beta and may evolve:
 
 A public licensed beta must not be tagged until all of these are true:
 
-1. final community/source-available license reviewed by qualified counsel and committed as `LICENSE`;
-2. contributor-rights model for dual licensing finalized;
-3. commercial licensing contact channel published;
-4. live GitHub CI passes on Windows, macOS, and Linux for the beta-candidate commit;
-5. release checklist and checksum manifest pass on the candidate tag.
+1. operative Apache-2.0 `LICENSE` committed (satisfied: canonical licence text);
+2. DCO contributor policy published in `CONTRIBUTING.md`, inbound = outbound (satisfied);
+3. project contact channels published in `SECURITY.md` and `docs/licensing/SUPPORT-AND-SPONSORSHIP.md` (satisfied);
+4. live GitHub CI passes on Windows, macOS, and Linux for the beta-candidate commit via the `release-evidence` workflow (pending live run);
+5. strict documentation build, generated-site QA and Pages deployment pass on the candidate commit via `documentation-pages` (pending live run);
+6. release checklist and checksum manifest pass on the candidate tag (pending tag).
 
 Until then, repository snapshots are engineering candidates only.
 ## Exact-commit release evidence
 
 Release-candidate evidence must be tied to a specific Git commit. Run `python scripts/release/candidate_evidence.py` only from a clean, non-shallow checkout. The command records the exact `HEAD`, runs the public-tree integrity gate and full-history high-confidence credential/key scan, and writes machine-readable evidence under `tests/_output/release-evidence/`.
 
-A passing local report is not equivalent to live cross-platform CI and does not record legal approval. Public licensed-beta authorization remains blocked until the external legal and live-CI gates are independently satisfied.
+A passing local report is not equivalent to live cross-platform CI. The licensing instruments are operative, and live cross-platform and documentation-render evidence is verified against real GitHub Actions runs by `scripts/release/rc_readiness.py`; when every gate passes it reports `eligible_for_maintainer_release_decision`, and the public beta tag remains an explicit maintainer decision recorded against `PUBLIC-BETA-CHECKLIST.md`.
 

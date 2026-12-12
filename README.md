@@ -1,6 +1,6 @@
 # Publication Systems Engineering
 
-**Publication Systems Engineering (PSE)** is a source-available framework for building reliable, extensible, sustainable book-production systems.
+**Publication Systems Engineering (PSE)** is an open-source framework for building reliable, extensible, sustainable book-production systems.
 
 PSE treats publication production as an engineered lifecycle rather than a collection of one-off templates:
 
@@ -8,7 +8,7 @@ PSE treats publication production as an engineered lifecycle rather than a colle
 
 The current production target is deliberately narrow: **print-ready PDF with LuaLaTeX** on Windows, macOS, and Linux.
 
-> **Status — 1.48.0-alpha:** technical beta candidate in a stabilization-only surface freeze (6 profiles / 14 semantic modules). The public repository surface is sanitised and the command/schema contracts are frozen, but this is **not yet a public licensed beta**. Independent legal review and live CI on the exact release candidate remain hard gates.
+> **Status — 1.48.0-alpha:** technical beta candidate in a stabilization-only surface freeze (6 profiles / 14 semantic modules). PSE is **open-source software under the Apache License 2.0**. Tagging the public beta remains a maintainer decision pending live release evidence on the exact candidate commit.
 
 ## Supported book profiles (six)
 
@@ -115,19 +115,19 @@ Machine findings use four severities:
 
 A successful working build is not automatically a publication release. Use `pse release` and `pse verify-release` for the release artifact boundary.
 
-## Licensing, citation, and commercial use
+## Licensing, citation, and attribution
 
-PSE is currently **source-available in development**. The final public licence has not yet been published. Source visibility does not itself grant institutional, commercial, enterprise, embedding, OEM, white-label, hosted, or managed-service rights.
+PSE is **open-source software released under the Apache License 2.0** (see [`LICENSE`](LICENSE)). The public bilingual wiki is licensed **CC BY 4.0**. Boilerplate that `pse new` generates into user projects carries an **MIT-0** grant. Manuscripts, translations, images, metadata, and publication content produced with PSE remain entirely the user's property. The project name and marks are not part of the licence grant and are governed by [`TRADEMARKS.md`](TRADEMARKS.md).
 
-Every ebook produced by the PSE publication-release pipeline must include the canonical PSE attribution banner on a copyright/publication page or colophon. The standard publication page inserts it automatically, and `pse release` blocks if final-build attribution evidence is absent. The banner includes the canonical line:
+Ebooks produced by the PSE publication-release pipeline include a courtesy attribution banner by default:
 
 > **Produced with Publication Systems Engineering.**
 
-This is currently a framework release contract; any separate licence-level attribution obligation remains subject to independent legal review. See [Brand and Attribution](docs/design/BRAND-AND-ATTRIBUTION.md), [Licensing Overview](docs/licensing/OVERVIEW.md), [Commercial Licensing Inquiry](docs/licensing/COMMERCIAL-LICENSING-INQUIRY.md), and [`LICENSE-STATUS.md`](LICENSE-STATUS.md). Citation metadata is in [`CITATION.cff`](CITATION.cff).
+This is an operational framework default, not a licence obligation: the Apache-2.0 licence imposes no attribution requirement. See [Brand and Attribution](docs/design/BRAND-AND-ATTRIBUTION.md), [Licensing Overview](docs/licensing/OVERVIEW.md), [Legal Architecture](docs/licensing/LEGAL-ARCHITECTURE.md), [Support and Sponsorship](docs/licensing/SUPPORT-AND-SPONSORSHIP.md), and [`LICENSE-STATUS.md`](LICENSE-STATUS.md). Citation metadata is in [`CITATION.cff`](CITATION.cff).
 
 ## Beta-candidate contracts
 
-The public command/schema surface is frozen while legal review and release evidence are completed. See:
+The public command/schema surface is frozen while live release evidence is completed. See:
 
 - [Beta Candidate Freeze](docs/beta/BETA-CANDIDATE-FREEZE.md)
 - [Public Beta Checklist](docs/beta/PUBLIC-BETA-CHECKLIST.md)
@@ -138,7 +138,7 @@ The public command/schema surface is frozen while legal review and release evide
 
 ## Contributing
 
-PSE is maintainer-led and contribution-friendly, but external code contribution acceptance remains gated by the final contributor-rights/dual-licensing policy. Small reproducible bug reports and architecture-aligned proposals are welcome once the public repository is staged. Use synthetic reproductions only.
+PSE is maintainer-led and contribution-friendly. External contributions are accepted under the Apache-2.0 licence (inbound = outbound) with DCO sign-off. Small reproducible bug reports and architecture-aligned proposals are welcome. Use synthetic reproductions only.
 
 See [`CONTRIBUTING.md`](CONTRIBUTING.md).
 

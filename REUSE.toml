@@ -1,0 +1,24 @@
+# REUSE licensing metadata for the whole repository.
+# https://reuse.software/
+
+version = 1
+
+# Default licence: source code, tests, engineering documentation, examples
+# and repository metadata.
+[[annotations]]
+path = ["*"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Quoc-Tan Tran and PSE contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Public bilingual wiki (English and Vietnamese pages).
+[[annotations]]
+path = ["wiki/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Quoc-Tan Tran and PSE contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Boilerplate that `pse new` generates into user projects carries an MIT-0
+# grant (see docs/licensing/LEGAL-ARCHITECTURE.md). It is produced at runtime
+# and therefore has no repository paths to annotate; the canonical MIT-0
+# text is kept in LICENSES/MIT-0.txt.

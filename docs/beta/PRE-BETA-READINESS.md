@@ -1,13 +1,14 @@
 # Pre-beta readiness
 
-current release establishes a **technical beta-candidate staging state**. It does not authorize a public licensed beta by itself.
+The current release establishes a **technical beta-candidate staging state** with **operative licensing instruments** (Apache-2.0 per [Legal Architecture v2](../licensing/LEGAL-ARCHITECTURE.md)). It authorizes use under the licence, but tagging a public beta remains a separate maintainer decision.
 
 ## External hard gates
 
-1. **Legal review — BLOCKER.** Finalize the community/source-available license, mandatory citation/attribution terms, commercial-use boundary, contributor rights for dual licensing, liability/warranty language, and any governing-law terms.
-2. **Final LICENSE — BLOCKER.** Commit the legally reviewed license as `LICENSE`.
-3. **Live candidate CI — BLOCKER for public cross-platform claims.** The candidate commit must pass the repository's Windows/macOS/Linux GitHub workflows.
-4. **Commercial licensing contact — BLOCKER.** Publish a real inquiry channel without inventing placeholder contact details.
+1. **Live candidate CI — REMAINING GATE.** The candidate commit must pass the `release-evidence` workflow on Windows, macOS and Linux; `scripts/release/rc_readiness.py` verifies this against real GitHub Actions runs.
+2. **Live documentation render — REMAINING GATE.** The candidate commit must pass the `documentation-pages` workflow (strict build, generated-site QA, Pages deployment); verified the same way.
+3. **Maintainer tag decision.** When both live gates pass, `rc_readiness` reports `eligible_for_maintainer_release_decision`, and the maintainer records the tag decision against [PUBLIC-BETA-CHECKLIST.md](PUBLIC-BETA-CHECKLIST.md).
+
+The legal gates are cleared: the Apache-2.0 licence is operative, contributor rights use DCO (inbound = outbound), and project contact channels are published.
 
 ## Technical candidate state
 

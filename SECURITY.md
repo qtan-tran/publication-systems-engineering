@@ -17,7 +17,12 @@ Default executable policy:
 
 ## Reporting a vulnerability
 
-Do not disclose suspected vulnerabilities in a public issue when they could expose private publication data, credentials, or a working exploit. Contact the maintainer privately using the security contact channel published with the repository release.
+Do not disclose suspected vulnerabilities in a public issue when they could expose private publication data, credentials, or a working exploit. Report privately, in this order:
+
+1. **GitHub Private Vulnerability Reporting** on this repository (preferred; it routes directly to the maintainer and supports secure conversation);
+2. by email to the maintainer at **`quoctanvn@gmail.com`** as a fallback.
+
+General, non-security questions belong in a public issue (or GitHub Discussions once enabled), not in a vulnerability report.
 
 Do not include real unpublished manuscripts, credentials, API keys, commercial fonts, personal recipient manifests, or confidential downstream project data in reports unless an encrypted/private exchange has been agreed.
 

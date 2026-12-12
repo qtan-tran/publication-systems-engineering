@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "publication-systems-engineering"
 version = "1.48.0a0"
-description = "A source-available framework for reliable, extensible, sustainable book-production systems."
+description = "An open-source framework for reliable, extensible, sustainable book-production systems."
 requires-python = ">=3.11"
 dependencies = [
   "PyYAML>=6.0",

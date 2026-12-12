@@ -1,6 +1,6 @@
 # Publication Systems Engineering
 
-**Publication Systems Engineering (PSE)** là một framework source-available để xây dựng các hệ thống sản xuất sách đáng tin cậy, có thể mở rộng và duy trì lâu dài.
+**Publication Systems Engineering (PSE)** là một framework mã nguồn mở để xây dựng các hệ thống sản xuất sách đáng tin cậy, có thể mở rộng và duy trì lâu dài.
 
 PSE xem quy trình xuất bản như một vòng đời kỹ thuật, không phải tập hợp những template rời rạc:
 
@@ -8,7 +8,7 @@ PSE xem quy trình xuất bản như một vòng đời kỹ thuật, không ph�
 
 Mục tiêu production hiện tại được giữ có chủ đích ở phạm vi hẹp: **PDF sẵn sàng cho in bằng LuaLaTeX** trên Windows, macOS và Linux.
 
-> **Trạng thái — 1.48.0-alpha:** technical beta candidate trong giai đoạn stabilization-only surface freeze (6 profiles / 14 semantic modules). Bề mặt repository công khai đã được làm sạch và các command/schema contract đã đóng băng, nhưng đây **chưa phải public licensed beta**. Independent legal review và live CI trên đúng release candidate vẫn là hard gate.
+> **Trạng thái — 1.48.0-alpha:** technical beta candidate trong giai đoạn stabilization-only surface freeze (6 profiles / 14 semantic modules). PSE là **phần mềm mã nguồn mở theo giấy phép Apache License 2.0**. Việc gắn thẻ public beta vẫn là quyết định của maintainer, chờ bằng chứng phát hành live trên đúng commit candidate.
 
 ## Sáu profile được hỗ trợ
 
@@ -115,19 +115,19 @@ Machine finding có bốn mức:
 
 Build thành công không tự động là bản phát hành. Dùng `pse release` và `pse verify-release` để tạo và kiểm artifact phát hành chính thức.
 
-## Giấy phép, trích dẫn và sử dụng thương mại
+## Giấy phép, trích dẫn và ghi công
 
-PSE hiện là **source-available trong giai đoạn phát triển**. Giấy phép công khai cuối cùng chưa được phát hành. Việc nhìn thấy source không tự động cấp quyền institutional, commercial, enterprise, embedding, OEM, white-label, hosted hoặc managed-service.
+PSE là **phần mềm mã nguồn mở phát hành theo giấy phép Apache License 2.0** (xem [`LICENSE`](LICENSE)). Wiki song ngữ công khai được cấp phép **CC BY 4.0**. Boilerplate mà `pse new` sinh vào dự án của người dùng kèm giấy cấp **MIT-0**. Bản thảo, bản dịch, hình ảnh, siêu dữ liệu và nội dung xuất bản tạo bằng PSE vẫn hoàn toàn là tài sản của người dùng. Tên dự án và nhãn hiệu không thuộc phạm vi cấp phép và được điều chỉnh bởi [`TRADEMARKS.md`](TRADEMARKS.md).
 
-Mọi ebook được tạo qua publication-release pipeline của PSE phải có banner attribution chuẩn của PSE trên trang copyright/publication hoặc colophon. Trang publication mặc định tự chèn banner, và `pse release` sẽ chặn nếu final build không có bằng chứng banner đã được render. Banner chứa dòng attribution chuẩn:
+Các ebook được tạo qua publication-release pipeline của PSE mặc định kèm một banner ghi công lịch sự:
 
 > **Produced with Publication Systems Engineering.**
 
-Đây hiện là release contract ở cấp framework; việc attribution có trở thành nghĩa vụ pháp lý của giấy phép hay không vẫn chờ independent legal review. Xem [Brand and Attribution](docs/design/BRAND-AND-ATTRIBUTION.md), [Licensing Overview](docs/licensing/OVERVIEW.md), [Commercial Licensing Inquiry](docs/licensing/COMMERCIAL-LICENSING-INQUIRY.md) và [`LICENSE-STATUS.md`](LICENSE-STATUS.md). Metadata trích dẫn nằm trong [`CITATION.cff`](CITATION.cff).
+Đây là mặc định vận hành của framework, không phải nghĩa vụ pháp lý: giấy phép Apache-2.0 không yêu cầu ghi công. Xem [Brand and Attribution](docs/design/BRAND-AND-ATTRIBUTION.md), [Licensing Overview](docs/licensing/OVERVIEW.md), [Legal Architecture](docs/licensing/LEGAL-ARCHITECTURE.md), [Support and Sponsorship](docs/licensing/SUPPORT-AND-SPONSORSHIP.md) và [`LICENSE-STATUS.md`](LICENSE-STATUS.md). Metadata trích dẫn nằm trong [`CITATION.cff`](CITATION.cff).
 
 ## Contract beta-candidate
 
-Public command/schema surface đang được giữ ổn định trong khi hoàn tất legal review và release evidence. Xem:
+Public command/schema surface đang được giữ ổn định trong khi hoàn tất bằng chứng phát hành live. Xem:
 
 - [Beta Candidate Freeze](docs/beta/BETA-CANDIDATE-FREEZE.md)
 - [Public Beta Checklist](docs/beta/PUBLIC-BETA-CHECKLIST.md)
@@ -138,7 +138,7 @@ Public command/schema surface đang được giữ ổn định trong khi hoàn 
 
 ## Đóng góp
 
-PSE theo mô hình maintainer-led nhưng contribution-friendly. Tuy nhiên việc nhận external code contribution vẫn bị chặn cho tới khi contributor-rights/dual-licensing policy được khóa. Khi public repository được staging, bug report nhỏ có synthetic reproducer và proposal đúng architecture sẽ là hình thức đóng góp phù hợp nhất.
+PSE theo mô hình maintainer-led và contribution-friendly. External contribution được chấp nhận theo giấy phép Apache-2.0 (inbound = outbound) kèm xác nhận DCO. Bug report nhỏ có synthetic reproducer và proposal đúng architecture luôn được chào đón.
 
 Xem [`CONTRIBUTING.md`](CONTRIBUTING.md).
 
