@@ -1,0 +1,29 @@
+# REUSE licensing metadata for the whole repository.
+# https://reuse.software/
+
+version = 1
+
+# Default licence: source code, tests, engineering documentation, examples
+# and repository metadata. "**" matches every path in the repository.
+[[annotations]]
+path = ["**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Quoc-Tan Tran and PSE contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Public bilingual wiki (English and Vietnamese pages).
+[[annotations]]
+path = ["wiki/**"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Quoc-Tan Tran and PSE contributors"
+SPDX-License-Identifier = "CC-BY-4.0"
+
+# Ready-to-copy MIT-0 notice for the boilerplate that `pse new` generates
+# into user projects (see docs/licensing/LEGAL-ARCHITECTURE.md). The notice
+# itself is granted MIT-0 so it can be copied into any project without
+# attribution requirements.
+[[annotations]]
+path = ["docs/licensing/BOILERPLATE-MIT-0.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Quoc-Tan Tran and PSE contributors"
+SPDX-License-Identifier = "MIT-0"

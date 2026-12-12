@@ -30,4 +30,4 @@ Describe one clear purpose for this change.
 
 ## Licensing/contribution
 
-External contribution acceptance remains subject to the repository's finalized contributor-rights policy. Submission does not override that policy.
+Contributions are accepted under the Apache-2.0 licence (inbound = outbound) with DCO sign-off; see CONTRIBUTING.md. Ensure every commit carries a `Signed-off-by:` trailer.

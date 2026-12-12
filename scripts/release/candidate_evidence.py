@@ -3,7 +3,7 @@
 
 This command is intentionally evidence-oriented: it refuses a dirty or shallow checkout,
 records the exact Git commit, runs the public-tree integrity gate and full-history secret
-scan, and writes a machine-readable report. It does not claim legal approval or CI
+scan, and writes a machine-readable report. It does not claim live cross-platform CI
 coverage beyond the environment in which it actually runs.
 """
 from __future__ import annotations
@@ -124,12 +124,14 @@ def main() -> int:
             "runner_os": os.environ.get("RUNNER_OS"),
         },
         "checks": checks,
-        "legal_approval_recorded": False,
+        "license_instruments_committed": (ROOT / "LICENSE").is_file(),
         "cross_platform_ci_complete": False,
         "note": (
             "This report proves only the checks performed in this checkout/environment. "
-            "It does not by itself establish independent legal approval or aggregate "
-            "Windows/macOS/Linux CI completion."
+            "It does not by itself aggregate Windows/macOS/Linux CI completion; live "
+            "cross-platform and documentation-render evidence is produced by the "
+            "release-evidence and documentation-pages workflows and verified by "
+            "scripts/release/rc_readiness.py."
         ),
     }
     (OUT / "candidate-evidence.json").write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")

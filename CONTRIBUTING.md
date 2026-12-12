@@ -1,19 +1,26 @@
 # Contributing
 
-Publication Systems Engineering is **maintainer-led and contribution-friendly**.
+Publication Systems Engineering is **maintainer-led and contribution-friendly**. Contributions are accepted under the **Apache-2.0** licence: **inbound = outbound**, so your contributions are licensed to the project under the same licence as the codebase.
 
-## Current contribution status
+## Contribution policy (DCO)
 
-During beta-candidate staging, external code contributions are **not yet accepted for merge** until contributor rights for dual licensing are legally finalized. This avoids accepting code under ambiguous commercial relicensing rights.
+Every commit must carry a Developer Certificate of Origin sign-off:
 
-Users may still prepare:
+```text
+Signed-off-by: Your Name <your.email@example.com>
+```
+
+Add it automatically with `git commit -s`. The sign-off certifies that you have the right to submit the work under Apache-2.0. CI enforces the trailer on pull-request commits via `tests/regression/dco_contract.py`. There is no CLA.
+
+## What you can contribute
 
 - synthetic bug reproductions;
 - documentation corrections;
 - narrowly scoped architecture proposals;
+- code contributions that follow the engineering rules below;
 - security reports through the channel described in `SECURITY.md`.
 
-Do not submit confidential manuscripts, recipient proofs, proprietary downstream architecture, credentials, or commercial contract material.
+Do not submit confidential manuscripts, recipient proofs, proprietary downstream architecture, credentials, or contract material.
 
 ## Engineering rules
 

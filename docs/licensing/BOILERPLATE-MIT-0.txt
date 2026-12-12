@@ -1,0 +1,30 @@
+PSE-generated boilerplate licence notice (SPDX: MIT-0)
+========================================================
+
+Files that `pse new` generates into a user project (project configuration,
+content skeletons, build settings and other generated boilerplate) are granted
+under MIT-0 (MIT No Attribution). You may copy this notice into your project,
+for example as BOILERPLATE-LICENCE.txt, to document the grant. Your own content,
+manuscripts and publication files remain entirely yours and are not licensed to
+the PSE project.
+
+The MIT-0 grant:
+
+MIT No Attribution
+
+Copyright 2026 Quoc-Tan Tran and PSE contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this
+software and associated documentation files (the "Software"), to deal in the Software
+without restriction, including without limitation the rights to use, copy, modify,
+merge, publish, distribute, sublicense, and/or sell copies of the Software, and to
+permit persons to whom the Software is furnished to do so.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT
+HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Canonical SPDX text: LICENSES/MIT-0.txt

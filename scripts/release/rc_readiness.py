@@ -2,9 +2,12 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import re
+import subprocess
 import sys
 import tomllib
+import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -29,7 +32,29 @@ def main() -> int:
     check("version_synchronized", runtime.get("runtime_version") == public_version, public_version)
     check("profile_surface_frozen", len(profiles) == 6, {"profiles": len(profiles)})
     check("module_surface_frozen", len(modules) == 14, {"modules": len(modules)})
-    check("root_license_absent_until_review", not (ROOT / "LICENSE").exists())
+
+    # Operative licensing instruments (Legal Architecture v2: Apache-2.0).
+    license_path = ROOT / "LICENSE"
+    apache_text_path = ROOT / "LICENSES" / "Apache-2.0.txt"
+    license_text = license_path.read_text(encoding="utf-8") if license_path.is_file() else ""
+    check("license_present", license_path.is_file(), str(license_path.relative_to(ROOT)) if license_path.is_file() else "missing")
+    check("license_is_apache_2_0", "Apache License" in license_text and "Version 2.0, January 2004" in license_text and "http://www.apache.org/licenses/" in license_text, "Apache-2.0")
+    check("license_text_canonical", license_path.is_file() and apache_text_path.is_file() and license_path.read_bytes() == apache_text_path.read_bytes(), "root LICENSE matches LICENSES/Apache-2.0.txt")
+    licensing_metadata = [
+        "REUSE.toml",
+        "NOTICE",
+        "TRADEMARKS.md",
+        "GOVERNANCE.md",
+        "LICENSES/Apache-2.0.txt",
+        "LICENSES/CC-BY-4.0.txt",
+        "LICENSES/MIT-0.txt",
+        "docs/licensing/LEGAL-ARCHITECTURE.md",
+        "docs/licensing/SUPPORT-AND-SPONSORSHIP.md",
+        "docs/legal/THIRD-PARTY-NOTICES.md",
+    ]
+    missing_metadata = [p for p in licensing_metadata if not (ROOT / p).is_file()]
+    check("licensing_metadata_present", not missing_metadata, missing_metadata)
+
     check("candidate_workflow_present", (ROOT / ".github" / "workflows" / "beta-candidate.yml").is_file())
     check("release_evidence_workflow_present", (ROOT / ".github" / "workflows" / "release-evidence.yml").is_file())
     check("documentation_pages_workflow_present", (ROOT / ".github" / "workflows" / "docs-pages.yml").is_file())
@@ -40,13 +65,75 @@ def main() -> int:
     # The integrity gate itself is therefore required here and executed separately by candidate/live-CI workflows.
     check("public_tree_integrity_gate_present", (ROOT / "tests" / "regression" / "public_tree_integrity.py").is_file())
 
+    def current_commit() -> str | None:
+        sha = os.environ.get("GITHUB_SHA")
+        if sha:
+            return sha
+        try:
+            proc = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True, capture_output=True)
+            return proc.stdout.strip() if proc.returncode == 0 else None
+        except OSError:
+            return None
+
+    def workflow_success_on_commit(sha: str | None, workflow_name: str) -> bool | None:
+        """True/False when live GitHub Actions evidence can be verified; None when it cannot be checked here."""
+        if os.environ.get("GITHUB_ACTIONS") != "true" or not sha:
+            return None
+        repo = os.environ.get("GITHUB_REPOSITORY", "")
+        token = os.environ.get("GITHUB_TOKEN", "")
+        if not repo or not token:
+            return None
+        url = f"https://api.github.com/repos/{repo}/actions/runs?head_sha={sha}&per_page=100"
+        request = urllib.request.Request(url, headers={
+            "Accept": "application/vnd.github+json",
+            "Authorization": f"Bearer {token}",
+            "X-GitHub-Api-Version": "2022-11-28",
+        })
+        try:
+            with urllib.request.urlopen(request, timeout=20) as response:
+                payload = json.load(response)
+        except (OSError, ValueError):
+            return None
+        return any(
+            run.get("name") == workflow_name
+            and run.get("status") == "completed"
+            and run.get("conclusion") == "success"
+            for run in payload.get("workflow_runs", [])
+        )
+
+    sha = current_commit()
+    candidate_ci = workflow_success_on_commit(sha, "release-evidence")
+    documentation_render = workflow_success_on_commit(sha, "documentation-pages")
+
+    if candidate_ci is None:
+        live_ci_status, live_ci_detail = "blocked", (
+            "Live evidence not checkable in this environment. Dispatch the release-evidence workflow "
+            "(Windows, macOS, Linux matrix) on the exact candidate commit, then run this assessment "
+            "inside the beta-candidate workflow."
+        )
+    elif candidate_ci:
+        live_ci_status, live_ci_detail = "pass", f"release-evidence workflow succeeded on commit {sha}."
+    else:
+        live_ci_status, live_ci_detail = "blocked", f"No successful release-evidence run found on commit {sha}."
+
+    if documentation_render is None:
+        live_docs_status, live_docs_detail = "blocked", (
+            "Live evidence not checkable in this environment. Run the documentation-pages workflow "
+            "(strict build, generated-site QA, Pages deployment) on the exact candidate commit, then run "
+            "this assessment inside the beta-candidate workflow."
+        )
+    elif documentation_render:
+        live_docs_status, live_docs_detail = "pass", f"documentation-pages workflow succeeded on commit {sha}."
+    else:
+        live_docs_status, live_docs_detail = "blocked", f"No successful documentation-pages run found on commit {sha}."
+
     external_gates = [
-        {"code": "legal_review", "status": "blocked", "detail": "Final public/community and commercial licensing instruments require independent legal review."},
-        {"code": "operative_license", "status": "blocked", "detail": "Root LICENSE must remain absent until the legally reviewed instrument is approved."},
-        {"code": "contributor_rights", "status": "blocked", "detail": "Contributor-rights and dual-licensing permissions require final legal/maintainer approval."},
-        {"code": "commercial_contact", "status": "blocked", "detail": "A real commercial-licensing inquiry channel has not yet been published."},
-        {"code": "live_exact_candidate_ci", "status": "blocked", "detail": "Windows, macOS, Linux and release-evidence workflows must pass live on the exact candidate commit."},
-        {"code": "live_documentation_render", "status": "blocked", "detail": "The strict MkDocs Material build and generated-site QA must pass in the live Pages workflow."},
+        {"code": "license_compliance_review", "status": "pass", "detail": "Maintainer-approved open-source instruments per docs/licensing/LEGAL-ARCHITECTURE.md: Apache-2.0 code, CC BY 4.0 wiki, MIT-0 generated boilerplate; REUSE licensing metadata and third-party notices committed; licence-consistency checks enforced in CI by tests/regression/license_compliance.py. An advisory legal consult on trademarks and the EU Cyber Resilience Act is a tracked non-blocking follow-up (docs/legal/evidence/)."},
+        {"code": "operative_license", "status": "pass", "detail": "Root LICENSE present: Apache License 2.0, canonical SPDX text identical to LICENSES/Apache-2.0.txt."},
+        {"code": "contributor_rights", "status": "pass", "detail": "Inbound = outbound under Apache-2.0 with DCO sign-off required by CONTRIBUTING.md and enforced in CI by tests/regression/dco_contract.py; no CLA."},
+        {"code": "project_contact", "status": "pass", "detail": "Security contact published in SECURITY.md (private vulnerability reporting and maintainer email); support and sponsorship channels published in docs/licensing/SUPPORT-AND-SPONSORSHIP.md."},
+        {"code": "live_exact_candidate_ci", "status": live_ci_status, "detail": live_ci_detail},
+        {"code": "live_documentation_render", "status": live_docs_status, "detail": live_docs_detail},
     ]
 
     internal_pass = all(item["passed"] for item in checks)

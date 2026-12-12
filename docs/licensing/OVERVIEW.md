@@ -1,31 +1,22 @@
 # Licensing overview
 
-Publication Systems Engineering is currently **source-available in development**. The final public licence has not yet been published.
+Publication Systems Engineering is **open-source software under the Apache License 2.0**. The licence instruments are recorded in [Legal Architecture v2](LEGAL-ARCHITECTURE.md) and are operative:
 
-The intended operating model distinguishes between:
+- source code, tests, engineering documentation and examples: **Apache-2.0** (root `LICENSE`);
+- the public bilingual wiki (English and Vietnamese pages): **CC BY 4.0**;
+- boilerplate that `pse new` generates into user projects: **MIT-0**;
+- the project names and marks: excluded from the licence grant, see [`TRADEMARKS.md`](../../TRADEMARKS.md).
 
-- qualifying community/individual use;
-- institutional and commercial publishing use;
-- enterprise, embedding, OEM, hosted, or managed-service use.
-
-The exact legal instruments for these categories remain subject to independent legal review. Until the final licence is published, source visibility does not itself grant commercial, enterprise, embedding, OEM, white-label, or managed-service rights.
+Third-party components remain governed by their own licences and are enumerated in [Third-party notices](../legal/THIRD-PARTY-NOTICES.md).
 
 ## Attribution
 
-PSE currently treats publication attribution as an **operational release contract**: every ebook produced by `pse release` must contain the bundled canonical attribution banner on a copyright/publication page or colophon. The standard publication page inserts it automatically, and the release pipeline records render evidence in the release manifest.
-
-The banner includes the canonical English line:
-
-> **Produced with Publication Systems Engineering.**
-
-The public brand specification is documented in [Brand and attribution](../design/BRAND-AND-ATTRIBUTION.md).
-
-The final licence may separately make attribution a legal condition. The wording, scope, enforceability, exceptions, and remedies of any such licence obligation remain subject to independent legal review; the release pipeline does not itself constitute legal approval.
+PSE treats the publication-attribution banner as an **operational courtesy default**: every ebook produced by `pse release` carries the canonical banner on a copyright/publication page or colophon by default. This is a framework convention, **not a licence obligation**: Apache-2.0 imposes no attribution requirement, and users comply with the licence whether or not the banner is present. The standard publication page inserts the banner automatically, a configuration switch to disable it is planned, and the release pipeline records render evidence in the release manifest. See [Brand and attribution](../design/BRAND-AND-ATTRIBUTION.md).
 
 ## Output ownership
 
 Using PSE does not transfer ownership of a user's manuscript, translation, images, metadata, or publication content to the PSE project. Third-party fonts and dependencies remain governed by their own licences.
 
-## Commercial enquiries
+## Support and sponsorship
 
-See [Commercial Licensing Inquiry](COMMERCIAL-LICENSING-INQUIRY.md). Do not include confidential manuscripts, unpublished proofs, credentials, or proprietary production architecture in a public issue.
+There is no commercial tier. Support and sponsorship channels are described in [Support and sponsorship](SUPPORT-AND-SPONSORSHIP.md). Do not include confidential manuscripts, unpublished proofs, credentials, or proprietary production architecture in a public issue.

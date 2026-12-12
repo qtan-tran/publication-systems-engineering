@@ -91,12 +91,50 @@ jobs:
           name: pse-qa-regression-report
           path: tests/_output/ci-regression-report.json
 
+  # DCO sign-off is enforced on pull-request commits (inbound = outbound, Apache-2.0).
+  dco:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python tests/regression/dco_contract.py
+
+  # Licensing metadata, canonical licence texts and third-party notices.
+  license-compliance:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Static licence-compliance audit
+        run: python tests/regression/license_compliance.py
+      - name: REUSE licensing metadata
+        run: |
+          python -m pip install reuse
+          reuse --version
+          set +e
+          reuse lint > reuse-lint.log 2>&1
+          result=$?
+          cat reuse-lint.log
+          if [ "$result" -ne 0 ]; then
+            grep -m 40 -E "^#|^\* |^[a-zA-Z0-9].*\." reuse-lint.log | while IFS= read -r line; do
+              printf '::error::%s\n' "$line"
+            done
+          fi
+          exit "$result"
+
   qa-regression:
     name: qa-regression
-    needs: [source-contracts, installed-runtime, linux-typesetting]
+    needs: [source-contracts, installed-runtime, linux-typesetting, dco, license-compliance]
     if: always()
     runs-on: ubuntu-latest
     steps:
       - name: Fail if any required job did not succeed
-        if: ${{ needs.source-contracts.result != 'success' || needs.installed-runtime.result != 'success' || needs.linux-typesetting.result != 'success' }}
+        if: ${{ needs.source-contracts.result != 'success' || needs.installed-runtime.result != 'success' || needs.linux-typesetting.result != 'success' || needs.dco.result == 'failure' || needs.license-compliance.result != 'success' }}
         run: exit 1

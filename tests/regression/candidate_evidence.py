@@ -49,7 +49,7 @@ def main() -> int:
         checks.append(("clean_candidate_passes", report.get("passed") is True, proc.stdout[-500:]))
         checks.append(("exact_commit_recorded", report.get("candidate", {}).get("head_commit") == head, str(report.get("candidate"))))
         checks.append(("history_bound_to_commit", history.get("head_commit") == head and history.get("shallow_repository") is False, str(history)))
-        checks.append(("no_false_external_evidence", report.get("legal_approval_recorded") is False and report.get("cross_platform_ci_complete") is False, str({"legal": report.get("legal_approval_recorded"), "ci": report.get("cross_platform_ci_complete")})))
+        checks.append(("external_evidence_honest", report.get("license_instruments_committed") is True and report.get("cross_platform_ci_complete") is False, str({"license": report.get("license_instruments_committed"), "ci": report.get("cross_platform_ci_complete")})))
 
         (repo / "README.md").write_text((repo / "README.md").read_text() + "\n", encoding="utf-8")
         dirty = run([sys.executable, str(repo / "scripts" / "release" / "candidate_evidence.py")], repo, expect=1)
