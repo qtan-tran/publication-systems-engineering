@@ -6,7 +6,7 @@ The current release establishes a **technical beta-candidate staging state** wit
 
 1. **Live candidate CI — REMAINING GATE.** The candidate commit must pass the `release-evidence` workflow on Windows, macOS and Linux; `scripts/release/rc_readiness.py` verifies this against real GitHub Actions runs.
 2. **Live documentation render — REMAINING GATE.** The candidate commit must pass the `documentation-pages` workflow (strict build, generated-site QA, Pages deployment); verified the same way.
-3. **Maintainer tag decision.** When both live gates pass, `rc_readiness` reports `eligible_for_maintainer_release_decision`, and the maintainer records the tag decision against [PUBLIC-BETA-CHECKLIST.md](PUBLIC-BETA-CHECKLIST.md).
+3. **Maintainer tag decision.** When both live gates pass, `rc_readiness` reports `eligible_for_maintainer_release_decision`, and the maintainer records the tag decision against [PUBLIC-BETA-CHECKLIST.md](PUBLIC-BETA-CHECKLIST.md). The step-by-step procedure is [PUBLIC-BETA-RUNBOOK.md](PUBLIC-BETA-RUNBOOK.md).
 
 The legal gates are cleared: the Apache-2.0 licence is operative, contributor rights use DCO (inbound = outbound), and project contact channels are published.
 
