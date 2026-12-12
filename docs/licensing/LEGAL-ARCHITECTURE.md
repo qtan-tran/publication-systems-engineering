@@ -14,7 +14,7 @@ PSE is **open-source software under the Apache License 2.0** for every user. The
 | --- | --- |
 | Source code, tests, engineering documentation, examples, repository metadata | Apache-2.0 (`LICENSE`) |
 | Public bilingual wiki (English and Vietnamese pages) | CC BY 4.0 (`LICENSES/CC-BY-4.0.txt`) |
-| Boilerplate that `pse new` generates into user projects | MIT-0 (`LICENSES/MIT-0.txt`) |
+| Boilerplate that `pse new` generates into user projects | MIT-0 (`LICENSES/MIT-0.txt`; ready-to-copy notice: [BOILERPLATE-MIT-0.txt](BOILERPLATE-MIT-0.txt)) |
 | Manuscripts, translations, images, datasets, metadata and produced publication content | Remain the user's own property; PSE claims no ownership |
 | Third-party components and fonts | Remain governed by their own licences (see [Third-party notices](../legal/THIRD-PARTY-NOTICES.md)) |
 | Project names, wordmark, logo and the Marginalia mark | Excluded from the licence grant (see [`TRADEMARKS.md`](../../TRADEMARKS.md)) |

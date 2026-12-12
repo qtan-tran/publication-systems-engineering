@@ -24,7 +24,7 @@ wiki_text = "\n".join(p.read_text(encoding="utf-8") for p in (ROOT / "wiki").rgl
 ck("no_legacy_version_mentions", "1.47" not in wiki_text and "nine" not in wiki_text and "legacy" not in wiki_text)
 ck("release_workflows_preserved", all((ROOT / ".github/workflows" / f).is_file() for f in ("qa-regression.yml", "docs-pages.yml", "release-evidence.yml", "beta-candidate.yml")))
 ck("four_workflows", len(list((ROOT / ".github/workflows").glob("*.yml"))) == 4)
-ck("license_not_invented", not (ROOT / "LICENSE").exists())
+ck("license_is_canonical_apache_2_0", (ROOT / "LICENSE").exists() and (ROOT / "LICENSE").read_bytes() == (ROOT / "LICENSES" / "Apache-2.0.txt").read_bytes())
 
 cli = [sys.executable, "-m", "pse_cli.cli"]
 env = {**os.environ, "PYTHONPATH": str(ROOT / "tools") + os.pathsep + os.environ.get("PYTHONPATH", "")}
