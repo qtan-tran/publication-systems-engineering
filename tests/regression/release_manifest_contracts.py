@@ -6,6 +6,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tools"))
+sys.dont_write_bytecode = True
 
 from pse_cli.release_contract import (  # noqa: E402
     RELEASE_INSPECTION_POLICY,

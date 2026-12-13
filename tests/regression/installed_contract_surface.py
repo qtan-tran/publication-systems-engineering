@@ -12,6 +12,7 @@ from pypdf import PdfWriter
 ROOT = Path(__file__).resolve().parents[2]
 TOOLS = ROOT / "tools"
 sys.path.insert(0, str(TOOLS))
+sys.dont_write_bytecode = True
 
 from pse_cli.release_contract import (  # noqa: E402
     installed_contract_surface,

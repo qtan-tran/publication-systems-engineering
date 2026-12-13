@@ -8,6 +8,7 @@ permissions:
 
 env:
   PYTHONUTF8: "1"
+  PYTHONDONTWRITEBYTECODE: "1"
 
 jobs:
   exact-commit-evidence:
