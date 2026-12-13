@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -64,17 +65,32 @@ def main():
     checks.append(("presentation_semantic_boundary", not boundary_hits, str(boundary_hits)))
 
     # Dynamic packaging must ship the exact manifest-discovered profile/module sets, not a hand-maintained subset.
-    with tempfile.TemporaryDirectory(prefix="pse-registry-wheel-") as td:
-        td = Path(td)
-        run([sys.executable, "-m", "pip", "wheel", "--no-build-isolation", "--no-deps", "-w", str(td), str(ROOT)], cwd=td)
-        wheel = next(td.glob("publication_systems_engineering-*.whl"))
-        with zipfile.ZipFile(wheel) as zf:
-            names = set(zf.namelist())
-        wheel_profiles = {pid for pid in profiles if any(n.endswith(f"/profiles/{pid}/profile.json") for n in names) and any(n.endswith(f"/profiles/{pid}/pse-profile-{pid}.sty") for n in names)}
-        wheel_modules = {mid for mid in modules if any(n.endswith(f"/modules/{mid}/module.json") for n in names) and any(n.endswith(f"/modules/{mid}/pse-module-{mid}.sty") for n in names)}
-        checks.append(("wheel_profiles_exact", wheel_profiles == set(profiles), str(sorted(wheel_profiles))))
-        checks.append(("wheel_modules_exact", wheel_modules == set(modules), str(sorted(wheel_modules))))
-        checks.append(("wheel_runtime_registry", any(n.endswith("/runtime/pse-runtime.json") for n in names), "runtime registry packaged"))
+    # The no-build-isolation wheel build writes build/ and .egg-info into the source tree; record what already
+    # exists and remove only the artifacts this regression created, so the checkout stays clean for tree audits.
+    def packaging_artifacts():
+        found = set()
+        if (ROOT / "build").exists():
+            found.add(ROOT / "build")
+        found.update(ROOT.glob("*.egg-info"))
+        found.update((ROOT / "tools").glob("*.egg-info"))
+        return found
+
+    pre_existing = packaging_artifacts()
+    try:
+        with tempfile.TemporaryDirectory(prefix="pse-registry-wheel-") as td:
+            td = Path(td)
+            run([sys.executable, "-m", "pip", "wheel", "--no-build-isolation", "--no-deps", "-w", str(td), str(ROOT)], cwd=td)
+            wheel = next(td.glob("publication_systems_engineering-*.whl"))
+            with zipfile.ZipFile(wheel) as zf:
+                names = set(zf.namelist())
+            wheel_profiles = {pid for pid in profiles if any(n.endswith(f"/profiles/{pid}/profile.json") for n in names) and any(n.endswith(f"/profiles/{pid}/pse-profile-{pid}.sty") for n in names)}
+            wheel_modules = {mid for mid in modules if any(n.endswith(f"/modules/{mid}/module.json") for n in names) and any(n.endswith(f"/modules/{mid}/pse-module-{mid}.sty") for n in names)}
+            checks.append(("wheel_profiles_exact", wheel_profiles == set(profiles), str(sorted(wheel_profiles))))
+            checks.append(("wheel_modules_exact", wheel_modules == set(modules), str(sorted(wheel_modules))))
+            checks.append(("wheel_runtime_registry", any(n.endswith("/runtime/pse-runtime.json") for n in names), "runtime registry packaged"))
+    finally:
+        for artifact in packaging_artifacts() - pre_existing:
+            shutil.rmtree(artifact, ignore_errors=True)
 
     failed = [x for x in checks if not x[1]]
     print("Registry consolidation regression")
