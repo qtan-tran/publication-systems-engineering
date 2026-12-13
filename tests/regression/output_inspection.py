@@ -4,6 +4,7 @@ from pathlib import Path
 from pypdf import PdfWriter
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'tools'))
+sys.dont_write_bytecode=True  # keep the source checkout free of __pycache__
 from pse_cli.output_inspection import inspect_pdf
 checks=[]
 def add(name,passed,detail=''): checks.append({"name":name,"pass":bool(passed),"detail":detail})
