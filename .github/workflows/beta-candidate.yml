@@ -23,6 +23,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: ${{ matrix.python-version }}
+      - name: Ensure packaging toolchain for the no-build-isolation wheel contract test
+        run: python -m pip install --upgrade "setuptools>=69" wheel
       - run: python -m pip install .
       - name: Remove local packaging build artifacts
         run: python -c "import shutil,glob; [shutil.rmtree(p, ignore_errors=True) for p in ['build'] + glob.glob('*.egg-info') + glob.glob('tools/*.egg-info')]"
