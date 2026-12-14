@@ -65,6 +65,8 @@ jobs:
       - run: python tests/regression/candidate_evidence.py
       - run: python tests/regression/beta_candidate.py
       - run: python tests/regression/rc_readiness.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       - name: Surface rc-readiness decision
         run: |
           python - <<'PY'
@@ -73,10 +75,11 @@ jobs:
           report = json.loads(Path("tests/_output/release-evidence/rc-readiness.json").read_text(encoding="utf-8"))
           decision = report.get("decision")
           ready = report.get("public_beta_ready") is True
+          gates = ", ".join(f"{g.get('code')}: {g.get('status')}" for g in report.get("external_hard_gates", []))
           if ready:
-              print(f"::notice title=rc-readiness::decision: {decision}. Every gate passed; the maintainer may tag the public beta.")
+              print(f"::notice title=rc-readiness::decision: {decision} ({gates}). Every gate passed; the maintainer may tag the public beta.")
           else:
-              print(f"::error title=rc-readiness::decision: {decision}. Not eligible yet; dispatch release-evidence and documentation-pages on this commit, then re-run beta-candidate.")
+              print(f"::error title=rc-readiness::decision: {decision} ({gates}). Not eligible yet; make sure release-evidence and documentation-pages have green, completed runs on this exact commit, then re-run beta-candidate.")
               raise SystemExit(1)
           PY
       - name: Upload beta-candidate reports
