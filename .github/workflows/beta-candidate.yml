@@ -65,6 +65,20 @@ jobs:
       - run: python tests/regression/candidate_evidence.py
       - run: python tests/regression/beta_candidate.py
       - run: python tests/regression/rc_readiness.py
+      - name: Surface rc-readiness decision
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          report = json.loads(Path("tests/_output/release-evidence/rc-readiness.json").read_text(encoding="utf-8"))
+          decision = report.get("decision")
+          ready = report.get("public_beta_ready") is True
+          if ready:
+              print(f"::notice title=rc-readiness::decision: {decision}. Every gate passed; the maintainer may tag the public beta.")
+          else:
+              print(f"::error title=rc-readiness::decision: {decision}. Not eligible yet; dispatch release-evidence and documentation-pages on this commit, then re-run beta-candidate.")
+              raise SystemExit(1)
+          PY
       - name: Upload beta-candidate reports
         if: always()
         uses: actions/upload-artifact@v4
