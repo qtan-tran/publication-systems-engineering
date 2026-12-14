@@ -4,6 +4,8 @@
 
 First public beta under the Apache License 2.0, tagged on commit `bfd383c` with live release evidence: the exact-commit `release-evidence` workflow passed on Windows, macOS and Linux including full-history credential scans (built-in Git-history scanner, Gitleaks across all refs, TruffleHog verified-findings mode); `documentation-pages` passed the strict build, generated-site QA and Pages deployment; and the `beta-candidate` regression reported `eligible_for_maintainer_release_decision` after verifying both live gates against real GitHub Actions runs. Licensing per Legal Architecture v2: Apache-2.0 code, CC BY 4.0 wiki, MIT-0 generated boilerplate, trademarks excluded via `TRADEMARKS.md`. The advisory legal consult on trademark registration and the EU Cyber Resilience Act is a tracked non-blocking follow-up.
 
+- **Documentation:** the Vietnamese README (`README.vi.md`) is rewritten as a detailed, non-technical guide for Vietnamese readers (what PSE is in plain language, what Python and LuaLaTeX are and why users never need to learn LaTeX, plain-language explanations of every quick-start command, and the licensing terms that matter to users); both READMEs now state the released public beta status and cross-link to each other.
+
 ## 1.48.0-alpha — Lean core and maintained six-profile surface (2026-11-21)
 
 - **Breaking profile change:** retire `basic-book`, `poetry` and `scholarly-edition` presentation profiles; retain six profiles, all 14 semantic modules and the shared LuaLaTeX engine. The `verse-structure` module remains available.

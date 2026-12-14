@@ -1,5 +1,7 @@
 # Publication Systems Engineering
 
+Đọc README này bằng tiếng Việt: [README.vi.md](README.vi.md).
+
 **Publication Systems Engineering (PSE)** is an open-source framework for building reliable, extensible, sustainable book-production systems.
 
 PSE treats publication production as an engineered lifecycle rather than a collection of one-off templates:
@@ -8,7 +10,7 @@ PSE treats publication production as an engineered lifecycle rather than a colle
 
 The current production target is deliberately narrow: **print-ready PDF with LuaLaTeX** on Windows, macOS, and Linux.
 
-> **Status — 1.48.0-alpha:** technical beta candidate in a stabilization-only surface freeze (6 profiles / 14 semantic modules). PSE is **open-source software under the Apache License 2.0**. Tagging the public beta remains a maintainer decision pending live release evidence on the exact candidate commit.
+> **Status — 1.48.0-alpha (public beta v1.48.0-beta.1 released, 2026-12-14):** PSE is **open-source software under the Apache License 2.0**. The first public licensed beta is tagged on the exact candidate commit with complete live release evidence: cross-platform exact-commit CI, full-history credential scans, and a verified documentation build and deployment. The public surface stays frozen at 6 profiles / 14 semantic modules; stabilization only unless a documented corrective migration is required.
 
 ## Supported book profiles (six)
 
@@ -127,7 +129,7 @@ This is an operational framework default, not a licence obligation: the Apache-2
 
 ## Beta-candidate contracts
 
-The public command/schema surface is frozen while live release evidence is completed. See:
+The public command/schema surface is frozen for the public beta; stabilization only unless a documented corrective migration is required. See:
 
 - [Beta Candidate Freeze](docs/beta/BETA-CANDIDATE-FREEZE.md)
 - [Public Beta Checklist](docs/beta/PUBLIC-BETA-CHECKLIST.md)
