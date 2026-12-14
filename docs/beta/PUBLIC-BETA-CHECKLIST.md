@@ -1,4 +1,4 @@
-> Technical note: PSE 1.48 has six supported profiles. The licensing instruments are operative (Apache-2.0); live exact-commit CI remains the open external gate.
+> Technical note: PSE 1.48 has six supported profiles. The licensing instruments are operative (Apache-2.0) and the live exact-commit CI and documentation-render gates have passed on candidate commit `bfd383c`; the public beta tag targets that exact commit per [PUBLIC-BETA-RUNBOOK.md](PUBLIC-BETA-RUNBOOK.md).
 
 # Public Beta Checklist
 
@@ -6,21 +6,21 @@ A candidate may be technically ready while live release evidence is still outsta
 
 ## Technical gates
 
-- [ ] repository beta-candidate regression passes;
-- [ ] RC-readiness report passes its internally checkable gates and still reports external gates truthfully;
-- [ ] stabilization surface remains frozen at the six supported profiles / 14 semantic modules unless a documented corrective migration is required;
-- [ ] exact candidate commit is recorded by `scripts/release/candidate_evidence.py` from a clean, non-shallow checkout;
-- [ ] full-history credential/key scan passes on that exact candidate commit;
-- [ ] `pse doctor --deep` passes in candidate environment;
-- [ ] Windows CI passes on candidate commit;
-- [ ] macOS CI passes on candidate commit;
-- [ ] Linux CI passes on candidate commit;
-- [ ] installed-wheel registry/discovery passes;
-- [ ] security regression passes;
-- [ ] release/tamper regression passes;
-- [ ] README EN/VI version/status synchronized;
-- [ ] public API/schema matrix matches runtime;
-- [ ] repository contains no confidential downstream material.
+- [x] repository beta-candidate regression passes;
+- [x] RC-readiness report passes its internally checkable gates and still reports external gates truthfully;
+- [x] stabilization surface remains frozen at the six supported profiles / 14 semantic modules unless a documented corrective migration is required;
+- [x] exact candidate commit is recorded by `scripts/release/candidate_evidence.py` from a clean, non-shallow checkout;
+- [x] full-history credential/key scan passes on that exact candidate commit;
+- [x] `pse doctor --deep` passes in candidate environment;
+- [x] Windows CI passes on candidate commit;
+- [x] macOS CI passes on candidate commit;
+- [x] Linux CI passes on candidate commit;
+- [x] installed-wheel registry/discovery passes;
+- [x] security regression passes;
+- [x] release/tamper regression passes;
+- [x] README EN/VI version/status synchronized;
+- [x] public API/schema matrix matches runtime;
+- [x] repository contains no confidential downstream material.
 
 ## Legal/licensing gates
 
@@ -35,6 +35,10 @@ A candidate may be technically ready while live release evidence is still outsta
 - [x] warranty/liability/jurisdiction language: Apache-2.0 sections 7–8 apply as written;
 - [x] trademark policy published (`TRADEMARKS.md`).
 - [ ] Advisory follow-up (non-blocking): short legal consult on trademark registration and the EU Cyber Resilience Act, confirmation filed under `docs/legal/evidence/`.
+
+## Release approval (2026-12-14)
+
+Evidence on candidate commit `bfd383c`: `release-evidence` run #6 (exact-commit Windows/macOS/Linux matrix, built-in Git-history scan, Gitleaks all-refs scan, TruffleHog verified-findings scan), `documentation-pages` run #36 (strict build, generated-site QA, Pages deployment), `beta-candidate` run #5 (full regression; `rc_readiness` verified both live gates against real GitHub Actions runs and reported `eligible_for_maintainer_release_decision`). The maintainer reviewed the green evidence runs and is proceeding to tag `v1.48.0-beta.1` on commit `bfd383c` per [PUBLIC-BETA-RUNBOOK.md](PUBLIC-BETA-RUNBOOK.md). The advisory legal consult remains a tracked, non-blocking follow-up.
 
 ## Release gate
 
